@@ -1,0 +1,9 @@
+get next line doit renvoyer une ligne static
+(qui reste même au rappel de la funtion)
+
+je doit avoir la taille de la ligne pour :
+l'allouer et la renvoyer avec un \n a la fin
+
+la free si nécéssaire
+
+s'il n'y a rien a lire ou qu'une erreur arrive -> NULL
