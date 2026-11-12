@@ -1,4 +1,3 @@
-Hello world !
-pouet
-
-oui oui baguette
+oui oui baguette !
+patapouf
+Test !

@@ -2,20 +2,21 @@
 #include <fcntl.h>
 #include <stdio.h>
 
-int	main()
+int	main(int c, char **v)
 {
 	int	fd;
 	int i;
 	char *line;
 
+	(void)c;
 	i = 0;
-	fd = open("test.txt", O_RDWR);
+	fd = open(v[1], O_RDONLY);
 	while((line = get_next_line(fd)) != NULL)
 	{
 		i++;
 		printf("ligne %d: %s\n", i, line);
-		free(line);
 	}
+	free(line);
 	close(fd);
 	return(0);
 }
