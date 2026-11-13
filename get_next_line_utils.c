@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 15:43:17 by gauch             #+#    #+#             */
-/*   Updated: 2026/11/12 12:21:22 by npierre          ###   ########.fr       */
+/*   Updated: 2026/11/13 14:44:03 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,12 +17,43 @@ size_t	ft_strlen(const char *s)
 	size_t	i;
 
 	i = 0;
-	if (!s)
-		return (0);
-	while(s[i])
-		i++;
+	if (s)
+	{
+		while(s[i])
+			i++;
+	}
 	return (i);
 }
+
+void	ft_bzero(void *s, size_t n)
+{
+	size_t			i;
+	unsigned char	*str;
+
+	str = s;
+	i = 0;
+	while (i < n)
+	{
+		str[i] = '\0';
+		i++;
+	}
+}
+
+void	*ft_calloc(size_t nmemb, size_t size)
+{
+	void	*ptr;
+
+	if (nmemb > 0 && size > (size_t) - 1 / nmemb)
+		return (NULL);
+	ptr = malloc(nmemb * size);
+	if (!ptr)
+		return (NULL);
+	if (nmemb == 0 || size == 0)
+		return (ptr);
+	ft_bzero(ptr, (nmemb * size));
+	return (ptr);
+}
+
 char	*ft_substr(const char *s, unsigned int start, size_t len)
 {
 	char	*ptr;
@@ -38,7 +69,7 @@ char	*ft_substr(const char *s, unsigned int start, size_t len)
 	if (len < rlen - start)
 		rlen = len;
 	rlen -= start;
-	ptr = malloc(sizeof(char) * (rlen + 1));
+	ptr = ft_calloc(rlen + 1, sizeof(char));
 	if (!ptr)
 		return (NULL);
 	while (i < rlen)
@@ -49,7 +80,7 @@ char	*ft_substr(const char *s, unsigned int start, size_t len)
 	}
 	return (ptr);
 }
-
+/*
 char	*ft_strjoin(const char *s1, const char *s2)
 {
 	char	*strc;
@@ -76,4 +107,4 @@ char	*ft_strjoin(const char *s1, const char *s2)
 	}
 	strc[i] = '\0';
 	return (strc);
-}
+}*/
