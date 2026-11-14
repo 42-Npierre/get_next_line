@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: gauch <gauch@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 15:43:17 by gauch             #+#    #+#             */
-/*   Updated: 2026/11/13 14:44:03 by npierre          ###   ########.fr       */
+/*   Updated: 2026/11/14 12:13:20 by gauch            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,7 @@ char	*ft_substr(const char *s, unsigned int start, size_t len)
 	}
 	return (ptr);
 }
-/*
+
 char	*ft_strjoin(const char *s1, const char *s2)
 {
 	char	*strc;
@@ -107,4 +107,4 @@ char	*ft_strjoin(const char *s1, const char *s2)
 	}
 	strc[i] = '\0';
 	return (strc);
-}*/
+}

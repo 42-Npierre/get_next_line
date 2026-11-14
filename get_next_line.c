@@ -3,64 +3,41 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: gauch <gauch@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 15:43:12 by gauch             #+#    #+#             */
-/*   Updated: 2026/11/13 15:57:13 by npierre          ###   ########.fr       */
+/*   Updated: 2026/11/14 13:28:56 by gauch            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-
-char	*buffer_start(int fd, char *stat)
-{
-	char		*buffer;
-	size_t		check;
-
-	if (ft_strlen(stat) < BUFFER_SIZE)
-	{
-	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
-	check = read(fd, buffer, BUFFER_SIZE);
-	if (check <= 0)
-		return (NULL);
-	stat = buffer;
-	return (stat);
-	}
-	if (stat)
-		return (stat);
-	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
-	if (!buffer)
-		return (NULL);
-	check = read(fd, buffer, BUFFER_SIZE);
-	if (check <= 0)
-		return (NULL);
-	stat = buffer;
-	return (stat);
-}
-
 char	*get_next_line(int fd)
 {
-	char			*line;
-	static char		*stat;
-	size_t			j;
-	size_t			i;
+	char		*line;
+	char		*buffer;
+	int			i;
+	int			check;
 
-	if (fd < 0)
+	buffer = ft_calloc(sizeof(char), (BUFFER_SIZE + 1));
+	if (!buffer)
 		return (NULL);
-	stat = buffer_start(fd, stat);
+	line = NULL;
 	i = 0;
-	while (stat[i] && stat[i] != '\n')
+	while (check > 0 && buffer[i] != '\n')
 	{
-		while(stat[i] && stat[i] != '\n')
+		i = 0;
+		check = read(fd, buffer, BUFFER_SIZE);
+		while (buffer[i] && buffer[i] != '\n')
 			i++;
+		if (buffer[i] == '\n')
+		{
+			// relic = set_relicat(buffer, relic, i);
+			line = ft_strjoin(line, buffer);
+			return (line);
+		}
+		else
+			line = ft_strjoin(line, buffer);
 	}
-	if (stat[i] == '\n')
-		i++;
-	line = ft_substr(stat, 0, i);
-	j = i;
-	while (stat[i])
-		i++;
-	stat = ft_substr(stat, j, i);
 	return (line);
 }

@@ -1,5 +1,5 @@
-oui oui baguette !
-patapouf
+oui  oui  baguette !
+patapouftests
 Test !
 
 
@@ -7,3 +7,4 @@ ou
 ou + i
 oui + ba
 
+oui oui baguette !\npatapouf\ntest !\n
