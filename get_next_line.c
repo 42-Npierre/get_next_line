@@ -6,38 +6,72 @@
 /*   By: gauch <gauch@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 15:43:12 by gauch             #+#    #+#             */
-/*   Updated: 2026/11/14 13:28:56 by gauch            ###   ########.fr       */
+/*   Updated: 2026/11/14 18:08:27 by gauch            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-char	*get_next_line(int fd)
+static char	*put_lstr_fd(int fd, int buffer_size)
 {
-	char		*line;
-	char		*buffer;
 	int			i;
-	int			check;
+	char		*buffer;
+	static char	*stat;
 
-	buffer = ft_calloc(sizeof(char), (BUFFER_SIZE + 1));
+	buffer = ft_calloc(sizeof(char), BUFFER_SIZE + 1);
 	if (!buffer)
 		return (NULL);
-	line = NULL;
 	i = 0;
-	while (check > 0 && buffer[i] != '\n')
+	while (read(fd, buffer, BUFFER_SIZE))
 	{
 		i = 0;
-		check = read(fd, buffer, BUFFER_SIZE);
-		while (buffer[i] && buffer[i] != '\n')
+		while (buffer[i])
 			i++;
-		if (buffer[i] == '\n')
-		{
-			// relic = set_relicat(buffer, relic, i);
-			line = ft_strjoin(line, buffer);
-			return (line);
-		}
-		else
-			line = ft_strjoin(line, buffer);
+		stat = ft_strjoin(stat, buffer);
+		buffer_size -= i;
 	}
+	return (stat);
+}
+
+char	*re_alloc(char *src, char *dst)
+{
+	int	i;
+
+	i = 0;
+	dst = malloc(sizeof(char) * (ft_strlen(src) + 1));
+	while (src[i])
+	{
+		dst[i] = src[i];
+		i++;
+	}
+	dst[i] = '\0';
+	free (src);
+	return (dst);
+}
+
+char	*get_next_line(int fd)
+{
+	static char	*stat;
+	char		*line;
+	char		*tmp;
+	int			i;
+	int			j;
+
+	i = 0;
+	j = 0;
+	if (BUFFER_SIZE < 1)
+		return (NULL);
+	if (!stat)
+		stat = put_lstr_fd(fd, BUFFER_SIZE);
+	while (stat[i] && stat[i] != '\n')
+		i++;
+	if (stat[i] == '\n')
+		i++;
+	while (stat[j])
+		j++;
+	line = ft_substr(stat, 0, i);
+	tmp = ft_substr(stat, i, j);
+	free (stat);
+	stat = re_alloc(tmp, stat);
 	return (line);
 }
