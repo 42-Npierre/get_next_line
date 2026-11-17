@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gauch <gauch@student.42.fr>                +#+  +:+       +#+        */
+/*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 15:43:17 by gauch             #+#    #+#             */
-/*   Updated: 2026/11/15 01:02:46 by gauch            ###   ########.fr       */
+/*   Updated: 2026/11/17 11:32:48 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,38 +19,32 @@ size_t	ft_strlen(const char *s)
 	i = 0;
 	if (s)
 	{
-		while(s[i])
+		while (s[i])
 			i++;
 	}
 	return (i);
 }
 
-void	ft_bzero(void *s, size_t n)
-{
-	size_t			i;
-	unsigned char	*str;
-
-	str = s;
-	i = 0;
-	while (i < n)
-	{
-		str[i] = '\0';
-		i++;
-	}
-}
-
 void	*ft_calloc(size_t nmemb, size_t size)
 {
-	void	*ptr;
+	char			*ptr;
+	size_t			i;
+	size_t			n;
 
 	if (nmemb > 0 && size > (size_t) - 1 / nmemb)
 		return (NULL);
 	ptr = malloc(nmemb * size);
 	if (!ptr)
 		return (NULL);
+	i = 0;
+	n = nmemb * size;
 	if (nmemb == 0 || size == 0)
 		return (ptr);
-	ft_bzero(ptr, (nmemb * size));
+	while (i < n)
+	{
+		ptr[i] = '\0';
+		i++;
+	}
 	return (ptr);
 }
 

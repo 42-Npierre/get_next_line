@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gauch <gauch@student.42.fr>                +#+  +:+       +#+        */
+/*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 15:43:12 by gauch             #+#    #+#             */
-/*   Updated: 2026/11/15 01:13:19 by gauch            ###   ########.fr       */
+/*   Updated: 2026/11/17 17:37:32 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,7 @@ static char	*re_alloc(char *src, char *dst)
 	free (src);
 	return (dst);
 }
+
 static char	*stat_verif(int fd, char *stat)
 {
 	if (ft_strchr_nl(stat) == 0)
