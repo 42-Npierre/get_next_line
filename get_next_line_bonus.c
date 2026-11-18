@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gauch <gauch@student.42.fr>                +#+  +:+       +#+        */
+/*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 23:35:23 by gauch             #+#    #+#             */
-/*   Updated: 2026/11/15 01:13:03 by gauch            ###   ########.fr       */
+/*   Updated: 2026/11/18 17:55:53 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,26 +37,6 @@ static char	*create_stash(int fd, char *stat)
 	}
 	free (buffer);
 	return (stat);
-}
-
-static char	*re_alloc(char *src, char *dst)
-{
-	int	i;
-
-	i = 0;
-	if (!src)
-		return (NULL);
-	dst = malloc(sizeof(char) * (ft_strlen(src) + 1));
-	if (!dst)
-		return (NULL);
-	while (src[i])
-	{
-		dst[i] = src[i];
-		i++;
-	}
-	dst[i] = '\0';
-	free (src);
-	return (dst);
 }
 
 static char	*stat_verif(int fd, char *stat)
@@ -94,6 +74,6 @@ char	*get_next_line(int fd)
 	line = ft_substr(stat[fd], 0, i);
 	tmp = ft_substr(stat[fd], i, j);
 	free (stat[fd]);
-	stat[fd] = re_alloc(tmp, stat[fd]);
+	stat[fd] = tmp;
 	return (line);
 }
